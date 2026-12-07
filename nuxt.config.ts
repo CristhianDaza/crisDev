@@ -94,7 +94,24 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap'
         }
       ],
+      style: [
+        {
+          tagPriority: -19,
+          innerHTML: 'html,body{background:#083D56;color:#F9FAFB}html.dark,html.dark body{background:#000;color:#F8FAFC}html.light,html.light body{background:#F5F7FA;color:#111827}'
+        }
+      ],
       script: [
+        {
+          tagPriority: -20,
+          innerHTML: `(function () {
+            var theme = 'default';
+            try {
+              var saved = localStorage.getItem('crisDev_theme');
+              if (['default', 'dark', 'light'].includes(saved)) theme = saved;
+            } catch (error) {}
+            document.documentElement.classList.add(theme);
+          })();`
+        },
         {
           type: 'application/ld+json',
           innerHTML: JSON.stringify({

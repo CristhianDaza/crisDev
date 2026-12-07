@@ -12,14 +12,18 @@ export const useTheme = () => {
   const initializeTheme = () => {
     if (typeof window === 'undefined') return
 
-    const savedTheme = localStorage.getItem(STORAGE_KEY)
+    let savedTheme
+    try {
+      savedTheme = localStorage.getItem(STORAGE_KEY)
+    } catch {
+      savedTheme = null
+    }
     
     if (savedTheme && themes.value.some(t => t.value === savedTheme)) {
       theme.value = savedTheme
       applyTheme(savedTheme)
     } else {
       theme.value = 'default'
-      localStorage.setItem(STORAGE_KEY, 'default')
       applyTheme('default')
     }
   }
@@ -35,7 +39,11 @@ export const useTheme = () => {
     if (typeof window === 'undefined') return
     
     theme.value = newTheme
-    localStorage.setItem(STORAGE_KEY, newTheme)
+    try {
+      localStorage.setItem(STORAGE_KEY, newTheme)
+    } catch {
+      // Apply the theme for this session even if storage is unavailable.
+    }
     applyTheme(newTheme)
   }
 
