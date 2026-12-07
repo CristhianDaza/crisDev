@@ -211,7 +211,15 @@
     "openDetails": "Ver detalles de {name}",
     "detailsLink": "Conocer el proyecto",
     "showOther": "Ver más proyectos",
-    "hideOther": "Ocultar proyectos"
+    "hideOther": "Ocultar proyectos",
+    "backToProjects": "Volver a proyectos",
+    "aboutProject": "Sobre el proyecto",
+    "projectOverview": "Una mirada al proyecto",
+    "nextProject": "Siguiente proyecto",
+    "exploreNext": "Descubrir proyecto",
+    "projectYear": "Año",
+    "projectType": "Proyecto",
+    "projectNotFound": "Proyecto no encontrado"
   },
   "experience": {
     "title": "Experiencia Laboral",

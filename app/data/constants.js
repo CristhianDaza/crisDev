@@ -40,6 +40,7 @@ export const socialMediaLinks = [
 export const projects = [
   {
     id: 10,
+    slug: 'alcera-perfumes',
     title: 'projects.alceraPerfumes.title',
     shortDescription: 'projects.alceraPerfumes.shortDescription',
     fullDescription: 'projects.alceraPerfumes.fullDescription',
@@ -67,6 +68,7 @@ export const projects = [
   },
   {
     id: 4,
+    slug: 'todovue',
     title: 'projects.todoVue.title',
     shortDescription: 'projects.todoVue.shortDescription',
     fullDescription: 'projects.todoVue.fullDescription',
@@ -87,6 +89,7 @@ export const projects = [
   },
   {
     id: 7,
+    slug: 'book-memory',
     title: 'projects.bookMemory.title',
     shortDescription: 'projects.bookMemory.shortDescription',
     fullDescription: 'projects.bookMemory.fullDescription',
@@ -107,6 +110,7 @@ export const projects = [
   },
   {
     id: 9,
+    slug: 'coffee-recipe-planner',
     title: 'projects.coffeeRecipePlanner.title',
     shortDescription: 'projects.coffeeRecipePlanner.shortDescription',
     fullDescription: 'projects.coffeeRecipePlanner.fullDescription',
@@ -134,6 +138,7 @@ export const projects = [
   },
   {
     id: 8,
+    slug: 'streak-calendar',
     title: 'projects.streakCalendar.title',
     shortDescription: 'projects.streakCalendar.shortDescription',
     fullDescription: 'projects.streakCalendar.fullDescription',
@@ -154,6 +159,7 @@ export const projects = [
   },
   {
     id: 2,
+    slug: 'fincontrol',
     title: 'projects.finControl.title',
     shortDescription: 'projects.finControl.shortDescription',
     fullDescription: 'projects.finControl.fullDescription',
@@ -173,6 +179,7 @@ export const projects = [
   },
   {
     id: 5,
+    slug: 'publistandpados',
     title: 'projects.publistandpados.title',
     shortDescription: 'projects.publistandpados.shortDescription',
     fullDescription: 'projects.publistandpados.fullDescription',
@@ -193,6 +200,7 @@ export const projects = [
   },
   {
     id: 1,
+    slug: 'red-global',
     title: 'projects.redGlobal.title',
     shortDescription: 'projects.redGlobal.shortDescription',
     fullDescription: 'projects.redGlobal.fullDescription',
@@ -212,6 +220,7 @@ export const projects = [
   },
   {
     id: 3,
+    slug: 'mega-promocionales',
     title: 'projects.mega.title',
     shortDescription: 'projects.mega.shortDescription',
     fullDescription: 'projects.mega.fullDescription',
@@ -231,6 +240,7 @@ export const projects = [
   },
   {
     id: 6,
+    slug: 'crisdev',
     title: 'projects.portfolio.title',
     shortDescription: 'projects.portfolio.shortDescription',
     fullDescription: 'projects.portfolio.fullDescription',

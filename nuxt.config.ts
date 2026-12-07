@@ -1,10 +1,15 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { siteUrl } from './app/data/constants'
+import { projects, siteUrl } from './app/data/constants'
 import { calculateYearsOfExperience } from './app/utils/helpers'
 const years = calculateYearsOfExperience()
 
 export default defineNuxtConfig({
   ssr: true,
+  nitro: {
+    prerender: {
+      routes: projects.map(project => `/projects/${project.slug}`)
+    }
+  },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   modules: [

@@ -28,11 +28,14 @@ const ensureHash = (href) => {
 const isActive = (href) => {
   if (!href) return false
   const sectionId = href.startsWith('#') ? href.slice(1) : href
-  return activeSection.value === sectionId
+  if (route.path === '/projects' || route.path.startsWith('/projects/')) {
+    return sectionId === 'projects'
+  }
+  return route.path === '/' && activeSection.value === sectionId
 }
 
 const activeClassFor = (href) => {
-  if (!hydrated.value) return ''
+  if (!hydrated.value && !route.path.startsWith('/projects/')) return ''
   return isActive(href) ? 'after:origin-left after:scale-x-100 text-primary' : ''
 }
 
@@ -179,6 +182,11 @@ const scrollToSection = (href) => {
   const hash = href.startsWith('#') ? href : `#${href}`
   const id = hash.slice(1)
 
+  if (route.path !== '/') {
+    router.push({ path: '/', hash })
+    return
+  }
+
   if (!document.getElementById(id)) return
 
   activeSection.value = id
@@ -189,6 +197,15 @@ const scrollToSection = (href) => {
 
   scheduleManualNavigationReset()
   scrollIntoViewById(id)
+}
+
+const goHome = (event) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  closeMenu()
+  if (route.path === '/') {
+    event.preventDefault()
+    scrollToSection('#home')
+  }
 }
 
 onMounted(() => {
@@ -241,11 +258,14 @@ onMounted(() => {
           : 'border-card bg-card py-2.5 shadow-sm'
       ]"
     >
-      <div
+      <NuxtLink
+        :to="{ path: '/', hash: '#home' }"
+        :aria-label="$t('menu.home')"
         :class="[
-          'flex min-w-0 items-center gap-3 transition-all duration-300',
+          'flex min-w-0 items-center gap-3 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary',
           isScrolled ? 'scale-[0.96]' : 'scale-100'
         ]"
+        @click="goHome"
       >
         <img
           :src="logoUrl"
@@ -263,7 +283,7 @@ onMounted(() => {
         >
           &lt;<span class="text-text">Cris</span><span class="text-primary">Dev</span> /&gt;
         </h2>
-      </div>
+      </NuxtLink>
 
       <button
         type="button"
@@ -280,12 +300,12 @@ onMounted(() => {
         <ul class="flex flex-wrap gap-2">
           <li v-for="{ name, id  } in menus" :key="id">
             <NuxtLink
-              :to="ensureHash(id)"
+              :to="{ path: '/', hash: ensureHash(id) }"
               :class="[
                 'relative inline-flex rounded-full px-3 py-2 text-xs font-bold uppercase text-text transition-colors duration-300 after:absolute after:bottom-1.5 after:left-3 after:h-0.5 after:w-[calc(100%-1.5rem)] after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-in-out after:content-[\'\'] hover:bg-primary/10 hover:text-primary hover:after:origin-left hover:after:scale-x-100',
                 activeClassFor(id)
               ]"
-              :aria-current="hydrated && isActive(id) ? 'page' : undefined"
+              :aria-current="isActive(id) && (hydrated || route.path.startsWith('/projects/')) ? 'page' : undefined"
               @click.prevent="scrollToSection(id)"
             >
               {{ $t(name) }}
@@ -304,10 +324,10 @@ onMounted(() => {
         @click.self="closeMenu"
       >
         <div class="flex flex-shrink-0 items-center justify-between border-b border-white/10 bg-black/70 p-4 shadow-lg backdrop-blur-sm">
-          <div class="flex items-center gap-2">
+          <NuxtLink :to="{ path: '/', hash: '#home' }" :aria-label="$t('menu.home')" class="flex items-center gap-2" @click="goHome">
             <img :src="logoUrl" :alt="$t('global.altLogo')" class="h-7 w-9 drop-shadow-sm">
             <span class="font-bold text-lg">&lt;<span class="text-white">Cris</span><span class="text-primary">Dev</span> /&gt;</span>
-          </div>
+          </NuxtLink>
           <button
             type="button"
             class="inline-flex items-center justify-center rounded-md p-2 text-primary transition-colors duration-200 hover:text-accent focus:outline-none focus:ring-2 focus:ring-primary"
@@ -322,10 +342,10 @@ onMounted(() => {
           <ul class="flex flex-col items-center gap-6 p-6 my-auto">
             <li v-for="{ name, id } in menus" :key="id" class="w-full text-center">
               <a
-                :href="ensureHash(id)"
-                class="block w-full rounded-full py-3 text-2xl font-extrabold uppercase tracking-wide text-white transition-colors duration-300 hover:bg-white/5 hover:text-primary"
-                :class="[ hydrated && isActive(id) ? 'text-primary' : '' ]"
-                :aria-current="hydrated && isActive(id) ? 'page' : undefined"
+                :href="`/${ensureHash(id)}`"
+                class="block w-full rounded-full py-3 text-2xl font-extrabold uppercase tracking-wide transition-colors duration-300 hover:bg-white/5 hover:text-primary"
+                :class="isActive(id) && (hydrated || route.path.startsWith('/projects/')) ? 'text-primary' : 'text-white'"
+                :aria-current="isActive(id) && (hydrated || route.path.startsWith('/projects/')) ? 'page' : undefined"
                 @click.prevent="scrollToSection(id); closeMenu()"
               >
                 {{ $t(name) }}
