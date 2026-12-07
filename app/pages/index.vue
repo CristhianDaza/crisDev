@@ -86,11 +86,9 @@ onUnmounted(() => {
       <CdSkills />
     </section>
 
-    <!-- Contact temporarily disabled while EmailJS issues are being handled.
-    <section id="contact" class="mx-auto max-w-7xl px-6 mt-20 min-h-screen">
+    <section id="contact" class="mx-auto max-w-7xl scroll-mt-28 px-6 pt-20 pb-24">
       <CdContact />
     </section>
-    -->
 
     <CdFooter />
     <CdSettings />

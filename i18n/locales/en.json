@@ -60,7 +60,15 @@
     "sendButton": "Send Message",
     "sending": "Sending...",
     "successMessage": "Message sent! Thanks for reaching out.",
-    "errorMessage": "Something went wrong. Please try again."
+    "errorMessage": "Something went wrong. Please try again.",
+    "emailTitle": "Email",
+    "emailDescription": "Tell me about your idea, project, or question.",
+    "writeEmail": "Send an email",
+    "copyEmail": "Copy email",
+    "copied": "Email copied.",
+    "copyError": "Could not copy. You can select the address and copy it manually.",
+    "linkedinDescription": "Let’s connect and talk about opportunities and projects.",
+    "visitLinkedin": "Visit LinkedIn"
   },
   "projects": {
     "description": "Explore some of the projects I have worked on. Click any card to see more details.",

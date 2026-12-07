@@ -1,4 +1,5 @@
 export const siteUrl = 'https://cris-dev.com'
+export const contactEmail = 'cristian.d.b@hotmail.com'
 
 function experienceYears(startYear, startMonth = 1, endYear = null, endMonth = null) {
   const start = new Date(startYear, startMonth - 1)
@@ -12,7 +13,7 @@ export const mainMenu = [
   { name: 'menu.projects', id: '#projects', order: 2 },
   { name: 'menu.experience', id: '#experience', order: 3 },
   { name: 'menu.skills', id: '#skills', order: 4 },
-  // { name: 'menu.contact', id: '#contact', order: 5 }, // Temporarily disabled
+  { name: 'menu.contact', id: '#contact', order: 5 },
 ];
 
 export const socialMediaLinks = [

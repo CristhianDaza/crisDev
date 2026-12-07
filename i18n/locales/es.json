@@ -60,7 +60,15 @@
     "sendButton": "Enviar Mensaje",
     "sending": "Enviando...",
     "successMessage": "¡Mensaje enviado! Gracias por escribir.",
-    "errorMessage": "Algo salió mal. Por favor, intenta nuevamente."
+    "errorMessage": "Algo salió mal. Por favor, intenta nuevamente.",
+    "emailTitle": "Correo electrónico",
+    "emailDescription": "Cuéntame sobre tu idea, proyecto o consulta.",
+    "writeEmail": "Escribir correo",
+    "copyEmail": "Copiar correo",
+    "copied": "Correo copiado.",
+    "copyError": "No se pudo copiar. Puedes seleccionar la dirección y copiarla manualmente.",
+    "linkedinDescription": "Conectemos y conversemos sobre oportunidades y proyectos.",
+    "visitLinkedin": "Visitar LinkedIn"
   },
   "projects": {
     "description": "Explora algunos de los proyectos en los que he trabajado. Haz clic en cualquier tarjeta para ver más detalles.",
