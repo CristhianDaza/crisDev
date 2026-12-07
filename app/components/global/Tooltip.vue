@@ -3,119 +3,119 @@ const props = defineProps({
   position: {
     type: String,
     default: 'top',
-    validator: (value) => ['top', 'bottom', 'left', 'right'].includes(value)
+    validator: (value) => ['top', 'bottom', 'left', 'right'].includes(value),
   },
   content: {
     type: String,
-    default: ''
+    default: '',
   },
   text: {
     type: String,
-    default: ''
+    default: '',
   },
   delay: {
     type: Number,
-    default: 200
+    default: 200,
   },
   disabled: {
     type: Boolean,
-    default: false
+    default: false,
   },
   maxWidth: {
     type: String,
-    default: '200px'
+    default: '200px',
   },
   variant: {
     type: String,
     default: 'dark',
-    validator: (value) => ['dark', 'light', 'primary', 'accent', 'code', 'custom'].includes(value)
+    validator: (value) => ['dark', 'light', 'primary', 'accent', 'code', 'custom'].includes(value),
   },
   offset: {
     type: Number,
-    default: 8
+    default: 8,
   },
   showArrow: {
     type: Boolean,
-    default: true
+    default: true,
   },
   customClass: {
     type: String,
-    default: ''
-  }
-})
+    default: '',
+  },
+});
 
-const slots = useSlots()
-const isVisible = ref(false)
-const timeoutId = ref(null)
-const tooltipRef = ref(null)
-const triggerRef = ref(null)
-const tooltipPosition = ref({ top: 0, left: 0 })
-const isMobile = ref(true)
+const slots = useSlots();
+const isVisible = ref(false);
+const timeoutId = ref(null);
+const tooltipRef = ref(null);
+const triggerRef = ref(null);
+const tooltipPosition = ref({ top: 0, left: 0 });
+const isMobile = ref(true);
 
-const tooltipContent = computed(() => props.content || props.text)
+const tooltipContent = computed(() => props.content || props.text);
 
 const calculatePosition = () => {
-  if (!triggerRef.value || !tooltipRef.value) return
-  const triggerElement = triggerRef.value.children[0] || triggerRef.value
-  const triggerRect = triggerElement.getBoundingClientRect()
-  const tooltipRect = tooltipRef.value.getBoundingClientRect()
+  if (!triggerRef.value || !tooltipRef.value) return;
+  const triggerElement = triggerRef.value.children[0] || triggerRef.value;
+  const triggerRect = triggerElement.getBoundingClientRect();
+  const tooltipRect = tooltipRef.value.getBoundingClientRect();
 
-  let top = 0
-  let left = 0
+  let top = 0;
+  let left = 0;
 
   switch (props.position) {
     case 'top':
-      top = triggerRect.top - tooltipRect.height - props.offset
-      left = triggerRect.left + (triggerRect.width / 2) - (tooltipRect.width / 2)
-      break
+      top = triggerRect.top - tooltipRect.height - props.offset;
+      left = triggerRect.left + triggerRect.width / 2 - tooltipRect.width / 2;
+      break;
     case 'bottom':
-      top = triggerRect.bottom + props.offset
-      left = triggerRect.left + (triggerRect.width / 2) - (tooltipRect.width / 2)
-      break
+      top = triggerRect.bottom + props.offset;
+      left = triggerRect.left + triggerRect.width / 2 - tooltipRect.width / 2;
+      break;
     case 'left':
-      top = triggerRect.top + (triggerRect.height / 2) - (tooltipRect.height / 2)
-      left = triggerRect.left - tooltipRect.width - props.offset
-      break
+      top = triggerRect.top + triggerRect.height / 2 - tooltipRect.height / 2;
+      left = triggerRect.left - tooltipRect.width - props.offset;
+      break;
     case 'right':
-      top = triggerRect.top + (triggerRect.height / 2) - (tooltipRect.height / 2)
-      left = triggerRect.right + props.offset
-      break
+      top = triggerRect.top + triggerRect.height / 2 - tooltipRect.height / 2;
+      left = triggerRect.right + props.offset;
+      break;
   }
 
-  const padding = 8
-  if (left < padding) left = padding
+  const padding = 8;
+  if (left < padding) left = padding;
   if (left + tooltipRect.width > window.innerWidth - padding) {
-    left = window.innerWidth - tooltipRect.width - padding
+    left = window.innerWidth - tooltipRect.width - padding;
   }
-  if (top < padding) top = padding
+  if (top < padding) top = padding;
   if (top + tooltipRect.height > window.innerHeight - padding) {
-    top = window.innerHeight - tooltipRect.height - padding
+    top = window.innerHeight - tooltipRect.height - padding;
   }
 
-  tooltipPosition.value = { top, left }
-}
+  tooltipPosition.value = { top, left };
+};
 
 const showTooltip = () => {
-  if (props.disabled || isMobile.value) return
+  if (props.disabled || isMobile.value) return;
 
-  const hasContent = tooltipContent.value || slots.content
-  if (!hasContent) return
+  const hasContent = tooltipContent.value || slots.content;
+  if (!hasContent) return;
 
   timeoutId.value = setTimeout(() => {
-    isVisible.value = true
+    isVisible.value = true;
     nextTick(() => {
-      calculatePosition()
-    })
-  }, props.delay)
-}
+      calculatePosition();
+    });
+  }, props.delay);
+};
 
 const hideTooltip = () => {
   if (timeoutId.value) {
-    clearTimeout(timeoutId.value)
-    timeoutId.value = null
+    clearTimeout(timeoutId.value);
+    timeoutId.value = null;
   }
-  isVisible.value = false
-}
+  isVisible.value = false;
+};
 
 const variantClasses = computed(() => {
   const variants = {
@@ -124,10 +124,10 @@ const variantClasses = computed(() => {
     primary: 'bg-primary text-text',
     accent: 'bg-accent text-text',
     code: 'bg-bg/95 backdrop-blur-sm text-text font-medium shadow-xl border border-primary/30',
-    custom: props.customClass
-  }
-  return variants[props.variant] || variants.dark
-})
+    custom: props.customClass,
+  };
+  return variants[props.variant] || variants.dark;
+});
 
 const arrowVariantClass = computed(() => {
   const variants = {
@@ -136,67 +136,70 @@ const arrowVariantClass = computed(() => {
     primary: 'border-primary',
     accent: 'border-accent',
     code: 'border-bg/95',
-    custom: ''
-  }
-  return variants[props.variant] || variants.dark
-})
+    custom: '',
+  };
+  return variants[props.variant] || variants.dark;
+});
 
 const arrowPosition = computed(() => {
   const arrows = {
     top: 'top-full left-1/2 -translate-x-1/2 -mt-[1px] border-t-[6px] border-x-[6px] border-x-transparent',
-    bottom: 'bottom-full left-1/2 -translate-x-1/2 -mb-[1px] border-b-[6px] border-x-[6px] border-x-transparent',
+    bottom:
+      'bottom-full left-1/2 -translate-x-1/2 -mb-[1px] border-b-[6px] border-x-[6px] border-x-transparent',
     left: 'left-full top-1/2 -translate-y-1/2 -ml-[1px] border-l-[6px] border-y-[6px] border-y-transparent',
-    right: 'right-full top-1/2 -translate-y-1/2 -mr-[1px] border-r-[6px] border-y-[6px] border-y-transparent'
-  }
-  return arrows[props.position] || arrows.top
-})
+    right:
+      'right-full top-1/2 -translate-y-1/2 -mr-[1px] border-r-[6px] border-y-[6px] border-y-transparent',
+  };
+  return arrows[props.position] || arrows.top;
+});
 
 onMounted(() => {
   if (typeof window !== 'undefined') {
     const checkMobile = () => {
-      isMobile.value = window.innerWidth < 768
-    }
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
+      isMobile.value = window.innerWidth < 768;
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
 
-    window.addEventListener('scroll', () => {
-      if (isVisible.value) {
-        calculatePosition()
-      }
-    }, { passive: true })
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (isVisible.value) {
+          calculatePosition();
+        }
+      },
+      { passive: true }
+    );
 
     window.addEventListener('resize', () => {
       if (isVisible.value) {
-        calculatePosition()
+        calculatePosition();
       }
-    })
+    });
   }
-})
+});
 
 onBeforeUnmount(() => {
   if (timeoutId.value) {
-    clearTimeout(timeoutId.value)
+    clearTimeout(timeoutId.value);
   }
-})
+});
 </script>
 
 <template>
   <div class="tooltip-wrapper">
     <div
       ref="triggerRef"
+      @blur="hideTooltip"
+      @focus="showTooltip"
       @mouseenter="showTooltip"
       @mouseleave="hideTooltip"
-      @focus="showTooltip"
-      @blur="hideTooltip"
     >
       <slot />
     </div>
 
     <Teleport to="body">
-      <Transition
-        :name="`tooltip-${position}`"
-        @after-enter="calculatePosition"
-      >
+      <Transition :name="`tooltip-${position}`" @after-enter="calculatePosition">
         <div
           v-if="isVisible"
           ref="tooltipRef"
@@ -204,13 +207,13 @@ onBeforeUnmount(() => {
             'tooltip-content',
             'fixed z-[9999] px-3 py-2 text-sm rounded-lg',
             'pointer-events-none',
-            variantClasses
+            variantClasses,
           ]"
           :style="{
             top: `${tooltipPosition.top}px`,
             left: `${tooltipPosition.left}px`,
             maxWidth: maxWidth,
-            whiteSpace: maxWidth ? 'normal' : 'nowrap'
+            whiteSpace: maxWidth ? 'normal' : 'nowrap',
           }"
           role="tooltip"
         >
@@ -226,14 +229,7 @@ onBeforeUnmount(() => {
               {{ tooltipContent }}
             </slot>
           </template>
-          <div
-            v-if="showArrow"
-            :class="[
-              'absolute w-0 h-0',
-              arrowPosition,
-              arrowVariantClass
-            ]"
-          />
+          <div v-if="showArrow" :class="['absolute w-0 h-0', arrowPosition, arrowVariantClass]" />
         </div>
       </Transition>
     </Teleport>
@@ -253,7 +249,9 @@ onBeforeUnmount(() => {
 .tooltip-left-leave-active,
 .tooltip-right-enter-active,
 .tooltip-right-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .tooltip-top-enter-from {

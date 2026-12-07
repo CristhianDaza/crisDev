@@ -1,11 +1,11 @@
-export const siteUrl = 'https://cris-dev.com'
-export const contactEmail = 'cristian.d.b@hotmail.com'
+export const siteUrl = 'https://cris-dev.com';
+export const contactEmail = 'cristian.d.b@hotmail.com';
 
 function experienceYears(startYear, startMonth = 1, endYear = null, endMonth = null) {
-  const start = new Date(startYear, startMonth - 1)
-  const end = endYear ? new Date(endYear, (endMonth || 1) - 1) : new Date()
-  const diff = (end - start) / (1000 * 60 * 60 * 24 * 365.25)
-  return Math.max(0, Math.floor(diff))
+  const start = new Date(startYear, startMonth - 1);
+  const end = endYear ? new Date(endYear, (endMonth || 1) - 1) : new Date();
+  const diff = (end - start) / (1000 * 60 * 60 * 24 * 365.25);
+  return Math.max(0, Math.floor(diff));
 }
 
 export const mainMenu = [
@@ -44,14 +44,7 @@ export const projects = [
     title: 'projects.alceraPerfumes.title',
     shortDescription: 'projects.alceraPerfumes.shortDescription',
     fullDescription: 'projects.alceraPerfumes.fullDescription',
-    technologies: [
-      'Nuxt 4',
-      'Vue 3',
-      'TypeScript',
-      'Firebase',
-      'Firestore',
-      'Google Analytics 4',
-    ],
+    technologies: ['Nuxt 4', 'Vue 3', 'TypeScript', 'Firebase', 'Firestore', 'Google Analytics 4'],
     image: '/images/projects/alcera.png',
     imageDetail: '/images/projects/alcera_mobile.png',
     projectUrl: 'https://alceraperfumes.com/',
@@ -93,7 +86,16 @@ export const projects = [
     title: 'projects.bookMemory.title',
     shortDescription: 'projects.bookMemory.shortDescription',
     fullDescription: 'projects.bookMemory.fullDescription',
-    technologies: ['Vue 3', 'TypeScript', 'Pinia', 'Vue Router', 'Firebase', 'Tailwind CSS', 'Vue I18n', 'PWA'],
+    technologies: [
+      'Vue 3',
+      'TypeScript',
+      'Pinia',
+      'Vue Router',
+      'Firebase',
+      'Tailwind CSS',
+      'Vue I18n',
+      'PWA',
+    ],
     image: '/images/projects/bookMemory.png',
     imageDetail: '/images/projects/bookMemory_mobile.png',
     projectUrl: 'https://bookmemory.cris-dev.com/',
@@ -204,7 +206,17 @@ export const projects = [
     title: 'projects.redGlobal.title',
     shortDescription: 'projects.redGlobal.shortDescription',
     fullDescription: 'projects.redGlobal.fullDescription',
-    technologies: [ 'Vue.js', 'Vite', 'TypeScript', 'Pinia', 'Tailwind CSS', 'Firebase (Auth/Firestore/Storage)', 'Cloudinary', 'EmailJS', 'XLSX'],
+    technologies: [
+      'Vue.js',
+      'Vite',
+      'TypeScript',
+      'Pinia',
+      'Tailwind CSS',
+      'Firebase (Auth/Firestore/Storage)',
+      'Cloudinary',
+      'EmailJS',
+      'XLSX',
+    ],
     image: '/images/projects/redGlobalPromo.png',
     imageDetail: '/images/projects/redGlobalPromo_mobile.png',
     projectUrl: 'https://www.redglobalpromo.com.co/',
@@ -224,7 +236,17 @@ export const projects = [
     title: 'projects.mega.title',
     shortDescription: 'projects.mega.shortDescription',
     fullDescription: 'projects.mega.fullDescription',
-    technologies: ['Vue.js', 'Vite', 'TodoVue Components', 'Pinia', 'Firebase', 'PrimeVue', 'Tailwind CSS', 'Lodash', 'vue3-carousel'],
+    technologies: [
+      'Vue.js',
+      'Vite',
+      'TodoVue Components',
+      'Pinia',
+      'Firebase',
+      'PrimeVue',
+      'Tailwind CSS',
+      'Lodash',
+      'vue3-carousel',
+    ],
     image: '/images/projects/megapromocionales.png',
     imageDetail: '/images/projects/megapromocionales_mobile.png',
     projectUrl: 'https://megapromocionales.com.co/',
@@ -253,7 +275,7 @@ export const projects = [
       'projects.portfolio.highlights.highlight1',
       'projects.portfolio.highlights.highlight2',
       'projects.portfolio.highlights.highlight3',
-      'projects.portfolio.highlights.highlight4'
+      'projects.portfolio.highlights.highlight4',
     ],
   },
 ];
@@ -304,7 +326,7 @@ export const experiences = [
 export const skillCategories = [
   {
     id: 'frontend',
-    name:'skills.categories.frontend',
+    name: 'skills.categories.frontend',
     icon: 'mdi:code-tags',
     color: 'var(--primary)',
     skills: [
@@ -343,7 +365,11 @@ export const skillCategories = [
     icon: 'mdi:cellphone',
     color: '#8b5cf6',
     skills: [
-      { name: 'NativeScript',  icon: 'mdi:cellphone-cog', years: experienceYears(2021, 1, 2022, 12) },
+      {
+        name: 'NativeScript',
+        icon: 'mdi:cellphone-cog',
+        years: experienceYears(2021, 1, 2022, 12),
+      },
       { name: 'Responsive Design', icon: 'mdi:monitor-cellphone', years: experienceYears(2018) },
     ],
   },
@@ -359,4 +385,4 @@ export const skillCategories = [
       { name: 'Clean Code', icon: 'mdi:check-decagram', years: experienceYears(2018) },
     ],
   },
-]
+];

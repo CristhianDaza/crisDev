@@ -1,11 +1,11 @@
 <script setup>
-const { initializeLanguage } = useLanguage()
-const { initializeTheme } = useTheme()
+const { initializeLanguage } = useLanguage();
+const { initializeTheme } = useTheme();
 
 onMounted(() => {
-  initializeLanguage()
-  initializeTheme()
-})
+  initializeLanguage();
+  initializeTheme();
+});
 </script>
 
 <template>

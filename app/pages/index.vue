@@ -1,47 +1,50 @@
 <script setup>
-import { mainMenu } from '~/data/constants'
+import { mainMenu } from '~/data/constants';
 
-const navigationItems = mainMenu
-const { setSectionSeo, resetSeo } = useSeo()
-const { locale } = useI18n()
-const route = useRoute()
+const navigationItems = mainMenu;
+const { setSectionSeo, resetSeo } = useSeo();
+const { locale } = useI18n();
+const route = useRoute();
 useHead({
   htmlAttrs: {
-    lang: locale.value
-  }
-})
+    lang: locale.value,
+  },
+});
 
 watch(locale, (newLocale) => {
   useHead({
     htmlAttrs: {
-      lang: newLocale
-    }
-  })
-})
+      lang: newLocale,
+    },
+  });
+});
 
-watch(() => route.hash, (newHash) => {
-  if (!newHash || newHash === '#home') {
-    resetSeo()
-  } else {
-    const sectionId = newHash.replace('#', '')
-    if (sectionId && sectionId !== 'home') {
-      setSectionSeo(sectionId)
+watch(
+  () => route.hash,
+  (newHash) => {
+    if (!newHash || newHash === '#home') {
+      resetSeo();
+    } else {
+      const sectionId = newHash.replace('#', '');
+      if (sectionId && sectionId !== 'home') {
+        setSectionSeo(sectionId);
+      }
     }
-  }
-}, { immediate: true })
+  },
+  { immediate: true }
+);
 
 onMounted(() => {
   if (!route.hash || route.hash === '#home') {
-    resetSeo()
+    resetSeo();
   }
-})
-
+});
 </script>
 
 <template>
   <div class="overflow-x-hidden w-full">
     <main>
-      <CdHeader :menus="navigationItems"/>
+      <CdHeader :menus="navigationItems" />
     </main>
 
     <section id="home" class="scroll-mt-24">

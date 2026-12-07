@@ -1,4 +1,4 @@
-import { siteUrl } from '@/data/constants'
+import { siteUrl } from '@/data/constants';
 
 export const useStructuredData = () => {
   const generateWebsiteSchema = () => {
@@ -13,18 +13,15 @@ export const useStructuredData = () => {
         name: 'Cristhian Daza',
         jobTitle: 'Frontend Developer',
         url: siteUrl,
-        sameAs: [
-          'https://github.com/CristhianDaza',
-          'https://co.linkedin.com/in/cristhiandaza'
-        ]
+        sameAs: ['https://github.com/CristhianDaza', 'https://co.linkedin.com/in/cristhiandaza'],
       },
       potentialAction: {
         '@type': 'SearchAction',
         target: `${siteUrl}/#search?q={search_term_string}`,
-        'query-input': 'required name=search_term_string'
-      }
-    }
-  }
+        'query-input': 'required name=search_term_string',
+      },
+    };
+  };
 
   const generateBreadcrumbSchema = (items) => {
     return {
@@ -34,10 +31,10 @@ export const useStructuredData = () => {
         '@type': 'ListItem',
         position: index + 1,
         name: item.name,
-        item: item.url
-      }))
-    }
-  }
+        item: item.url,
+      })),
+    };
+  };
 
   const generatePortfolioSchema = (projects) => {
     return {
@@ -56,17 +53,17 @@ export const useStructuredData = () => {
           image: project.image,
           author: {
             '@type': 'Person',
-            name: 'Cristhian Daza'
+            name: 'Cristhian Daza',
           },
-          keywords: project.technologies.join(', ')
-        }
-      }))
-    }
-  }
+          keywords: project.technologies.join(', '),
+        },
+      })),
+    };
+  };
 
   return {
     generateWebsiteSchema,
     generateBreadcrumbSchema,
-    generatePortfolioSchema
-  }
-}
+    generatePortfolioSchema,
+  };
+};
