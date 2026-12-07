@@ -12,6 +12,10 @@ const route = useRoute()
 const router = useRouter()
 const hydrated = ref(false)
 const isMenuOpen = ref(false)
+const menuTrigger = ref(null)
+const menuCloseButton = ref(null)
+const mobileMenu = ref(null)
+let savedScrollStyles = null
 const isScrolled = ref(false)
 const isManualNavigation = ref(false)
 const activeSection = ref(route.hash ? route.hash.slice(1) : 'home')
@@ -34,30 +38,35 @@ const isActive = (href) => {
   return route.path === '/' && activeSection.value === sectionId
 }
 
-const activeClassFor = (href) => {
-  if (!hydrated.value && !route.path.startsWith('/projects/')) return ''
-  return isActive(href) ? 'after:origin-left after:scale-x-100 text-primary' : ''
-}
-
-const closeMenu = () => {
+const closeMenu = (restoreFocus = false) => {
+  if (!isMenuOpen.value) return
   isMenuOpen.value = false
-  if (typeof document !== 'undefined') {
-    document.documentElement.style.overflow = ''
-    document.body.style.overflow = ''
-    document.body.style.paddingRight = ''
+  if (savedScrollStyles) {
+    document.documentElement.style.overflow = savedScrollStyles.htmlOverflow
+    document.body.style.overflow = savedScrollStyles.bodyOverflow
+    document.body.style.paddingRight = savedScrollStyles.bodyPaddingRight
+    savedScrollStyles = null
   }
+  if (restoreFocus) nextTick(() => menuTrigger.value?.focus())
 }
 
 const toggleMenu = () => {
-  if (typeof document === 'undefined') return
-  if (!isMenuOpen.value) {
-    isMenuOpen.value = true
-    document.documentElement.style.overflow = 'hidden'
-    document.body.style.overflow = 'hidden'
-    document.body.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`
-  } else {
-    closeMenu()
+  if (isMenuOpen.value) {
+    closeMenu(true)
+    return
   }
+
+  savedScrollStyles = {
+    htmlOverflow: document.documentElement.style.overflow,
+    bodyOverflow: document.body.style.overflow,
+    bodyPaddingRight: document.body.style.paddingRight,
+  }
+  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
+  isMenuOpen.value = true
+  document.documentElement.style.overflow = 'hidden'
+  document.body.style.overflow = 'hidden'
+  if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`
+  nextTick(() => menuCloseButton.value?.focus())
 }
 
 const handleScroll = () => {
@@ -74,7 +83,7 @@ const handleScroll = () => {
 }
 
 const detectCurrentSection = () => {
-  if (typeof document === 'undefined' || !props.menus) return
+  if (typeof document === 'undefined' || !props.menus || route.path !== '/') return
   if (isMenuOpen.value || isManualNavigation.value) return
 
   const scrollY = window.scrollY
@@ -143,7 +152,7 @@ const scheduleManualNavigationReset = (duration = 1000) => {
   }, duration)
 }
 
-const scrollIntoViewById = (id, behavior = 'smooth') => {
+const scrollIntoViewById = (id, behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') => {
   if (!id || typeof document === 'undefined') return false
   const el = document.getElementById(id)
   if (!el) return false
@@ -199,6 +208,13 @@ const scrollToSection = (href) => {
   scrollIntoViewById(id)
 }
 
+const navigateToSection = (event, id) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  closeMenu()
+  scrollToSection(id)
+}
+
 const goHome = (event) => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   closeMenu()
@@ -213,7 +229,23 @@ onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
 
   const onKeydown = (e) => {
-    if (e.key === 'Escape') closeMenu()
+    if (!isMenuOpen.value) return
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      closeMenu(true)
+      return
+    }
+    if (e.key !== 'Tab' || !mobileMenu.value) return
+    const items = [...mobileMenu.value.querySelectorAll('a[href], button:not([disabled])')]
+    const first = items[0]
+    const last = items[items.length - 1]
+    if (e.shiftKey && (document.activeElement === first || !mobileMenu.value.contains(document.activeElement))) {
+      e.preventDefault()
+      last?.focus()
+    } else if (!e.shiftKey && (document.activeElement === last || !mobileMenu.value.contains(document.activeElement))) {
+      e.preventDefault()
+      first?.focus()
+    }
   }
   window.addEventListener('keydown', onKeydown)
 
@@ -234,141 +266,154 @@ onMounted(() => {
     if (skipHomeDetectionTimeout) {
       clearTimeout(skipHomeDetectionTimeout)
     }
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = ''
-    }
+    closeMenu()
   })
 })
 </script>
 
 <template>
-  <div
-    :class="[
-      'fixed left-0 right-0 top-0 z-50 m-auto px-4 text-text transition-all duration-300 ease-in-out sm:px-6 md:px-8 lg:px-16',
-      isScrolled
-        ? 'py-2'
-        : 'py-3'
-    ]"
-  >
-    <header
-      :class="[
-        'm-auto flex w-full max-w-screen-xl items-center justify-between rounded-lg border px-4 backdrop-blur-xl transition-all duration-300',
-        isScrolled
-          ? 'border-card bg-card py-2 shadow-card'
-          : 'border-card bg-card py-2.5 shadow-sm'
-      ]"
-    >
+  <div class="header-wrap" :class="{ 'is-scrolled': isScrolled }">
+    <header class="site-header">
       <NuxtLink
         :to="{ path: '/', hash: '#home' }"
         :aria-label="$t('menu.home')"
-        :class="[
-          'flex min-w-0 items-center gap-3 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary',
-          isScrolled ? 'scale-[0.96]' : 'scale-100'
-        ]"
+        class="brand"
         @click="goHome"
       >
-        <img
-          :src="logoUrl"
-          :alt="$t('global.altLogo')"
-          :class="[
-            'drop-shadow-sm transition-all duration-300',
-            isScrolled ? 'h-6 w-8' : 'h-7 w-9'
-          ]"
-        >
-        <h2
-          :class="[
-            'flex items-center truncate tracking-wider text-text font-bold transition-all duration-300',
-            isScrolled ? 'text-lg md:text-xl' : 'text-xl md:text-2xl'
-          ]"
-        >
-          &lt;<span class="text-text">Cris</span><span class="text-primary">Dev</span> /&gt;
-        </h2>
+        <img :src="logoUrl" alt="" class="brand-logo">
+        <span class="brand-name">Cris<span>Dev</span><span class="brand-dot">.</span></span>
       </NuxtLink>
 
-      <button
-        type="button"
-        class="inline-flex items-center justify-center rounded-full border border-transparent p-2 text-primary transition-colors hover:border-primary/40 hover:text-accent focus:outline-none focus:ring-2 focus:ring-primary md:hidden"
-        :aria-expanded="isMenuOpen ? 'true' : 'false'"
-        aria-label="Abrir menú"
-        @click="toggleMenu"
-      >
-        <Icon v-if="!isMenuOpen" name="mdi:menu" class="h-6 w-6" />
-        <Icon v-else name="mdi:close" class="h-6 w-6" />
-      </button>
-
-      <nav class="hidden md:flex flex-1 justify-end">
-        <ul class="flex flex-wrap gap-2">
-          <li v-for="{ name, id  } in menus" :key="id">
+      <nav class="desktop-nav" :aria-label="$t('menu.navigation')">
+        <ul>
+          <li v-for="{ name, id } in menus" :key="id">
             <NuxtLink
               :to="{ path: '/', hash: ensureHash(id) }"
-              :class="[
-                'relative inline-flex rounded-full px-3 py-2 text-xs font-bold uppercase text-text transition-colors duration-300 after:absolute after:bottom-1.5 after:left-3 after:h-0.5 after:w-[calc(100%-1.5rem)] after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-in-out after:content-[\'\'] hover:bg-primary/10 hover:text-primary hover:after:origin-left hover:after:scale-x-100',
-                activeClassFor(id)
-              ]"
+              class="nav-link"
+              :class="{ 'is-active': (hydrated || route.path.startsWith('/projects/')) && isActive(id) }"
               :aria-current="isActive(id) && (hydrated || route.path.startsWith('/projects/')) ? 'page' : undefined"
-              @click.prevent="scrollToSection(id)"
+              @click="navigateToSection($event, id)"
             >
               {{ $t(name) }}
             </NuxtLink>
           </li>
         </ul>
       </nav>
-    </header>
 
-    <Transition name="menu-fade">
-      <div
-        v-if="isMenuOpen"
-        class="fixed inset-0 z-[100] flex h-screen w-screen flex-col bg-black/90 backdrop-blur-xl"
-        role="dialog"
-        aria-modal="true"
-        @click.self="closeMenu"
+      <button
+        ref="menuTrigger"
+        type="button"
+        class="menu-trigger"
+        :aria-label="$t('menu.open')"
+        :aria-expanded="isMenuOpen"
+        aria-controls="mobile-navigation"
+        @click="toggleMenu"
       >
-        <div class="flex flex-shrink-0 items-center justify-between border-b border-white/10 bg-black/70 p-4 shadow-lg backdrop-blur-sm">
-          <NuxtLink :to="{ path: '/', hash: '#home' }" :aria-label="$t('menu.home')" class="flex items-center gap-2" @click="goHome">
-            <img :src="logoUrl" :alt="$t('global.altLogo')" class="h-7 w-9 drop-shadow-sm">
-            <span class="font-bold text-lg">&lt;<span class="text-white">Cris</span><span class="text-primary">Dev</span> /&gt;</span>
-          </NuxtLink>
-          <button
-            type="button"
-            class="inline-flex items-center justify-center rounded-md p-2 text-primary transition-colors duration-200 hover:text-accent focus:outline-none focus:ring-2 focus:ring-primary"
-            aria-label="Cerrar menú"
-            @click="closeMenu"
-          >
-            <Icon name="mdi:close" class="h-7 w-7" />
-          </button>
-        </div>
+        <Icon name="mdi:menu" class="h-6 w-6" />
+      </button>
+    </header>
+  </div>
 
-        <nav class="flex-1 flex items-center justify-center overflow-y-auto">
-          <ul class="flex flex-col items-center gap-6 p-6 my-auto">
-            <li v-for="{ name, id } in menus" :key="id" class="w-full text-center">
-              <a
-                :href="`/${ensureHash(id)}`"
-                class="block w-full rounded-full py-3 text-2xl font-extrabold uppercase tracking-wide transition-colors duration-300 hover:bg-white/5 hover:text-primary"
-                :class="isActive(id) && (hydrated || route.path.startsWith('/projects/')) ? 'text-primary' : 'text-white'"
-                :aria-current="isActive(id) && (hydrated || route.path.startsWith('/projects/')) ? 'page' : undefined"
-                @click.prevent="scrollToSection(id); closeMenu()"
-              >
-                {{ $t(name) }}
-              </a>
-            </li>
-          </ul>
-        </nav>
+  <Teleport to="body">
+    <Transition name="menu-fade">
+      <div v-if="isMenuOpen" class="mobile-overlay" @click.self="closeMenu(true)">
+        <div
+          id="mobile-navigation"
+          ref="mobileMenu"
+          class="mobile-panel"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="$t('menu.navigation')"
+        >
+          <div class="mobile-heading">
+            <NuxtLink :to="{ path: '/', hash: '#home' }" :aria-label="$t('menu.home')" class="brand" @click="goHome">
+              <img :src="logoUrl" alt="" class="brand-logo">
+              <span class="brand-name">Cris<span>Dev</span><span class="brand-dot">.</span></span>
+            </NuxtLink>
+            <button ref="menuCloseButton" type="button" class="menu-trigger" :aria-label="$t('global.close')" @click="closeMenu(true)">
+              <Icon name="mdi:close" class="h-6 w-6" />
+            </button>
+          </div>
+          <nav class="mobile-nav" :aria-label="$t('menu.navigation')">
+            <p class="mobile-label">CrisDev / {{ $t('menu.navigation') }}</p>
+            <ul>
+              <li v-for="({ name, id }, index) in menus" :key="id">
+                <NuxtLink
+                  :to="{ path: '/', hash: ensureHash(id) }"
+                  class="mobile-link"
+                  :class="{ 'is-active': isActive(id) }"
+                  :aria-current="isActive(id) ? 'page' : undefined"
+                  @click="navigateToSection($event, id)"
+                >
+                  <span class="mobile-number">0{{ index + 1 }}</span>
+                  <span>{{ $t(name) }}</span>
+                  <Icon name="mdi:arrow-right" class="mobile-arrow" />
+                </NuxtLink>
+              </li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </Transition>
-  </div>
+  </Teleport>
 </template>
 
 <style scoped>
-:global(.menu-fade-enter-active) {
-  transition: opacity 200ms ease-out;
+.header-wrap {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: .75rem 1rem;
 }
-
-:global(.menu-fade-leave-active) {
-  transition: opacity 150ms ease-in;
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 80rem;
+  min-height: 4.25rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--text);
+  transition: box-shadow .2s;
 }
-
-:global(.menu-fade-enter-from),
-:global(.menu-fade-leave-to) {
-  opacity: 0;
+.is-scrolled .site-header { box-shadow: 0 6px 24px rgb(0 0 0 / .12); }
+.brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: .65rem; color: var(--text); }
+.brand-logo { width: 2rem; height: 1.65rem; object-fit: contain; }
+.brand-name { font-family: var(--font-headings); font-size: 1.2rem; font-weight: 700; letter-spacing: -.055em; }
+.brand-name > span { font-family: inherit; }
+.brand-dot { color: var(--portfolio-accent); }
+.desktop-nav { display: none; }
+.desktop-nav ul { display: flex; align-items: center; gap: .25rem; }
+.nav-link { position: relative; display: inline-flex; align-items: center; min-height: 4.25rem; padding: 0 .8rem; color: var(--muted); font-size: .78rem; font-weight: 600; transition: color .2s; }
+.nav-link::after { position: absolute; right: .8rem; bottom: .8rem; left: .8rem; height: 2px; background: var(--portfolio-accent); content: ''; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.nav-link:hover, .nav-link.is-active { color: var(--text); }
+.nav-link.is-active::after { transform: scaleX(1); }
+.menu-trigger { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid var(--border); color: var(--text); transition: color .2s, border-color .2s; }
+.menu-trigger:hover { color: var(--portfolio-accent); border-color: var(--portfolio-accent); }
+.brand:focus-visible, .nav-link:focus-visible, .menu-trigger:focus-visible, .mobile-link:focus-visible { outline: 2px solid var(--portfolio-accent); outline-offset: 3px; }
+.mobile-overlay { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / .55); }
+.mobile-panel { display: flex; flex-direction: column; width: 100%; height: 100%; height: 100dvh; overflow-y: auto; background: var(--bg); color: var(--text); }
+.mobile-heading { display: flex; align-items: center; justify-content: space-between; min-height: 5.75rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
+.mobile-nav { width: 100%; max-width: 32rem; margin: auto; padding: 2.5rem 1.5rem 4rem; }
+.mobile-label { margin-bottom: 1.5rem; color: var(--portfolio-accent); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.mobile-nav ul { border-top: 1px solid var(--border); }
+.mobile-link { display: flex; align-items: center; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--border); font-family: var(--font-headings); font-size: clamp(1.3rem, 5vw, 1.7rem); font-weight: 600; letter-spacing: -.03em; transition: color .2s; }
+.mobile-link:hover, .mobile-link.is-active { color: var(--portfolio-accent); }
+.mobile-number { color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .08em; }
+.mobile-arrow { width: 1.15rem; height: 1.15rem; margin-left: auto; }
+.menu-fade-enter-active, .menu-fade-leave-active { transition: opacity .2s ease; }
+.menu-fade-enter-from, .menu-fade-leave-to { opacity: 0; }
+@media (min-width: 768px) {
+  .header-wrap { padding: .75rem 1.5rem; }
+  .desktop-nav { display: block; }
+  .site-header > .menu-trigger { display: none; }
+}
+@media (min-width: 1024px) { .desktop-nav ul { gap: 1rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .menu-fade-enter-active, .menu-fade-leave-active { transition: none; }
 }
 </style>

@@ -4,7 +4,9 @@
     "experience": "Experience",
     "home": "Home",
     "projects": "Projects",
-    "skills": "Skills"
+    "skills": "Skills",
+    "navigation": "Main navigation",
+    "open": "Open menu"
   },
   "hero": {
     "UI": "UI/UX Friendly",
