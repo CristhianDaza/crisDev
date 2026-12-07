@@ -30,7 +30,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Transition name="scroll-fade">
+  <Transition
+    enter-active-class="scroll-fade-enter-active"
+    leave-active-class="scroll-fade-leave-active"
+    enter-from-class="scroll-fade-enter-from"
+    leave-to-class="scroll-fade-leave-to"
+  >
     <div v-if="isVisible" class="scroll-top-position">
       <CdTooltip position="left" variant="code" :delay="100" :offset="12" :show-arrow="false">
         <button type="button" class="scroll-top" :aria-label="$t('global.upToTop')" @click="scrollToTop">

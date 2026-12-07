@@ -1,6 +1,7 @@
 <script setup>
 import { mainMenu } from '~/data/constants'
 
+const navigationItems = mainMenu
 const { setSectionSeo, resetSeo } = useSeo()
 const { locale } = useI18n()
 const route = useRoute()
@@ -40,7 +41,7 @@ onMounted(() => {
 <template>
   <div class="overflow-x-hidden w-full">
     <main>
-      <CdHeader :menus="mainMenu"/>
+      <CdHeader :menus="navigationItems"/>
     </main>
 
     <section id="home" class="scroll-mt-24">

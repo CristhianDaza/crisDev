@@ -315,7 +315,12 @@ onMounted(() => {
   </div>
 
   <Teleport to="body">
-    <Transition name="menu-fade">
+    <Transition
+      enter-active-class="menu-fade-enter-active"
+      leave-active-class="menu-fade-leave-active"
+      enter-from-class="menu-fade-enter-from"
+      leave-to-class="menu-fade-leave-to"
+    >
       <div v-if="isMenuOpen" class="mobile-overlay" @click.self="closeMenu(true)">
         <div
           id="mobile-navigation"
@@ -383,7 +388,7 @@ onMounted(() => {
 .is-scrolled .site-header { box-shadow: 0 6px 24px rgb(0 0 0 / .12); }
 .brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: .65rem; color: var(--text); }
 .brand-logo { width: 2rem; height: 1.65rem; object-fit: contain; }
-.brand-name { font-family: var(--font-headings); font-size: 1.2rem; font-weight: 700; letter-spacing: -.055em; }
+.brand-name { font-family: var(--font-headings), sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -.055em; }
 .brand-name > span { font-family: inherit; }
 .brand-dot { color: var(--portfolio-accent); }
 .desktop-nav { display: none; }
@@ -396,12 +401,12 @@ onMounted(() => {
 .menu-trigger:hover { color: var(--portfolio-accent); border-color: var(--portfolio-accent); }
 .brand:focus-visible, .nav-link:focus-visible, .menu-trigger:focus-visible, .mobile-link:focus-visible { outline: 2px solid var(--portfolio-accent); outline-offset: 3px; }
 .mobile-overlay { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / .55); }
-.mobile-panel { display: flex; flex-direction: column; width: 100%; height: 100%; height: 100dvh; overflow-y: auto; background: var(--bg); color: var(--text); }
+.mobile-panel { display: flex; flex-direction: column; width: 100%; height: 100%; overflow-y: auto; background: var(--bg); color: var(--text); }
 .mobile-heading { display: flex; align-items: center; justify-content: space-between; min-height: 5.75rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
 .mobile-nav { width: 100%; max-width: 32rem; margin: auto; padding: 2.5rem 1.5rem 4rem; }
 .mobile-label { margin-bottom: 1.5rem; color: var(--portfolio-accent); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .mobile-nav ul { border-top: 1px solid var(--border); }
-.mobile-link { display: flex; align-items: center; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--border); font-family: var(--font-headings); font-size: clamp(1.3rem, 5vw, 1.7rem); font-weight: 600; letter-spacing: -.03em; transition: color .2s; }
+.mobile-link { display: flex; align-items: center; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--border); font-family: var(--font-headings), sans-serif; font-size: clamp(1.3rem, 5vw, 1.7rem); font-weight: 600; letter-spacing: -.03em; transition: color .2s; }
 .mobile-link:hover, .mobile-link.is-active { color: var(--portfolio-accent); }
 .mobile-number { color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .08em; }
 .mobile-arrow { width: 1.15rem; height: 1.15rem; margin-left: auto; }
@@ -413,6 +418,7 @@ onMounted(() => {
   .site-header > .menu-trigger { display: none; }
 }
 @media (min-width: 1024px) { .desktop-nav ul { gap: 1rem; } }
+@supports (height: 100dvh) { .mobile-panel { height: 100dvh; } }
 @media (prefers-reduced-motion: reduce) {
   .menu-fade-enter-active, .menu-fade-leave-active { transition: none; }
 }

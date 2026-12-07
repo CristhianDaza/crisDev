@@ -5,6 +5,7 @@ definePageMeta({
   key: route => route.path
 })
 
+const navigationItems = mainMenu
 const route = useRoute()
 const { t, locale } = useI18n()
 const projectIndex = projects.findIndex(item => item.slug === route.params.slug)
@@ -62,7 +63,7 @@ useHead(() => {
 
 <template>
   <div class="project-page">
-    <CdHeader :menus="mainMenu" />
+    <CdHeader :menus="navigationItems" />
     <main class="project-main mx-auto max-w-7xl px-6">
       <NuxtLink to="/#projects" class="back-link"><Icon name="mdi:arrow-left" /> {{ $t('projects.backToProjects') }}</NuxtLink>
 
@@ -143,7 +144,7 @@ h1 span { color: var(--portfolio-accent); }
 .highlight-number { color: var(--portfolio-accent); font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
 .technology-list { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.5rem; color: var(--muted); line-height: 1.7; }
 .next-project { padding-top: 4rem; }
-.next-project-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.5rem 0; font-family: var(--font-headings); font-size: clamp(2rem, 5vw, 4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.1; transition: color .2s; }
+.next-project-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.5rem 0; font-family: var(--font-headings), sans-serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.1; transition: color .2s; }
 .next-project-link:hover { color: var(--portfolio-accent); }
 .next-project-link svg { flex: none; }
 a:focus-visible { outline: 2px solid var(--portfolio-accent); outline-offset: 4px; }

@@ -2,6 +2,7 @@
 import photoUrl from '../../assets/images/image-cris_old.png'
 import { socialMediaLinks } from '~/data/constants'
 
+const socialLinks = socialMediaLinks
 const experience = computed(() => calculateYearsOfExperience())
 </script>
 
@@ -15,12 +16,12 @@ const experience = computed(() => calculateYearsOfExperience())
       </h1>
       <p class="mt-7 max-w-xl text-lg leading-8 text-muted md:text-xl">{{ $t('hero.description', { years: experience }) }}</p>
       <div class="mt-9 flex flex-wrap items-center gap-4">
-        <a href="#projects" class="editorial-button">{{ $t('hero.projectsButton') }} <Icon name="mdi:arrow-down-right" class="h-5 w-5" /></a>
-        <a href="#contact" class="editorial-link">{{ $t('hero.contactButton') }} <Icon name="mdi:arrow-right" class="h-4 w-4" /></a>
+        <NuxtLink :to="{ path: '/', hash: '#projects' }" class="editorial-button">{{ $t('hero.projectsButton') }} <Icon name="mdi:arrow-down-right" class="h-5 w-5" /></NuxtLink>
+        <NuxtLink :to="{ path: '/', hash: '#contact' }" class="editorial-link">{{ $t('hero.contactButton') }} <Icon name="mdi:arrow-right" class="h-4 w-4" /></NuxtLink>
       </div>
       <div class="mt-12 flex items-center gap-5 border-t border-border pt-6">
         <span class="eyebrow">{{ $t('hero.findMe') }}</span>
-        <a v-for="social in socialMediaLinks" :key="social.name" :href="social.url" target="_blank" rel="noopener noreferrer" class="text-muted transition-colors hover:text-accent" :aria-label="$t(social.name)">
+        <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank" rel="noopener noreferrer" class="text-muted transition-colors hover:text-accent" :aria-label="$t(social.name)">
           <Icon :name="social.icon" class="h-5 w-5" />
         </a>
       </div>

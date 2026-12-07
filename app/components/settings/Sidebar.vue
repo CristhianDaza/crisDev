@@ -70,9 +70,14 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <Transition name="settings">
+    <Transition
+      enter-active-class="settings-enter-active"
+      leave-active-class="settings-leave-active"
+      enter-from-class="settings-enter-from"
+      leave-to-class="settings-leave-to"
+    >
       <div v-if="isOpen" class="settings-overlay" @click.self="close">
-        <aside
+        <div
           id="settings-panel"
           ref="panel"
           class="settings-panel"
@@ -94,7 +99,7 @@ onBeforeUnmount(() => {
             <CdSeTheme />
           </div>
           <footer class="panel-footer">{{ $t('settings.footer') }}</footer>
-        </aside>
+        </div>
       </div>
     </Transition>
   </Teleport>
@@ -102,7 +107,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .settings-overlay { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / 0.55); }
-.settings-panel { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; width: min(100%, 28rem); height: 100%; height: 100dvh; overflow: hidden; border-right: 1px solid var(--border); background: var(--bg); color: var(--text); box-shadow: 12px 0 40px rgb(0 0 0 / 0.18); }
+.settings-panel { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; width: min(100%, 28rem); height: 100%; overflow: hidden; border-right: 1px solid var(--border); background: var(--bg); color: var(--text); box-shadow: 12px 0 40px rgb(0 0 0 / 0.18); }
 .panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 2rem 1.75rem 1.75rem; border-bottom: 1px solid var(--border); }
 .panel-label { display: flex; align-items: center; gap: .65rem; color: var(--portfolio-accent); font-size: .65rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 .panel-label span { width: 1.5rem; height: 1px; background: currentColor; }
@@ -117,5 +122,6 @@ onBeforeUnmount(() => {
 .settings-enter-active .settings-panel, .settings-leave-active .settings-panel { transition: transform .25s ease; }
 .settings-enter-from, .settings-leave-to { opacity: 0; }
 .settings-enter-from .settings-panel, .settings-leave-to .settings-panel { transform: translateX(-100%); }
+@supports (height: 100dvh) { .settings-panel { height: 100dvh; } }
 @media (prefers-reduced-motion: reduce) { .settings-enter-active, .settings-leave-active, .settings-enter-active .settings-panel, .settings-leave-active .settings-panel { transition: none; } }
 </style>

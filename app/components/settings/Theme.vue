@@ -11,7 +11,17 @@ const { theme, themes, changeTheme } = useTheme()
     <p class="section-copy">{{ $t('settings.theme.themeDescription') }}</p>
     <div class="theme-options">
       <button v-for="option in themes" :key="option.value" type="button" class="theme-option" :class="{ selected: theme === option.value }" :aria-pressed="theme === option.value" @click="changeTheme(option.value)">
-        <span class="theme-preview" :class="`preview-${option.value}`" aria-hidden="true"><span /><span /><span /></span>
+        <span
+          class="theme-preview"
+          :class="{
+            'preview-default': option.value === 'default',
+            'preview-dark': option.value === 'dark',
+            'preview-light': option.value === 'light'
+          }"
+          aria-hidden="true"
+        >
+          <span /><span /><span />
+        </span>
         <span class="theme-caption"><span>{{ option.label }}</span><Icon v-if="theme === option.value" name="mdi:check" class="selected-icon" /></span>
       </button>
     </div>
