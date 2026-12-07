@@ -1,65 +1,43 @@
 <script setup>
 const { theme, themes, changeTheme } = useTheme()
-
-const handleThemeChange = (newTheme) => {
-  changeTheme(newTheme)
-}
 </script>
 
 <template>
-  <div class="space-y-3">
-    <div class="flex items-center gap-2">
-      <Icon name="mdi:palette" class="w-5 h-5 text-primary" />
-      <h3 class="text-lg font-medium text-white">
-        {{ $t('settings.theme.theme') }}
-      </h3>
+  <section class="settings-section" aria-labelledby="settings-theme-title">
+    <div class="section-heading">
+      <div><p class="section-number">02 / {{ $t('settings.title') }}</p><h3 id="settings-theme-title">{{ $t('settings.theme.theme') }}</h3></div>
+      <Icon name="mdi:palette-outline" class="section-icon" />
     </div>
-    <p class="text-sm text-gray-400">
-      {{ $t('settings.theme.themeDescription') }}
-    </p>
-
-    <div class="grid grid-cols-3 gap-3">
-      <button
-        v-for="themeOption in themes"
-        :key="themeOption.value"
-        type="button"
-        class="relative flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all duration-300 group"
-        :class="[
-          theme === themeOption.value
-            ? 'bg-primary/10 border-primary shadow-lg shadow-primary/20'
-            : 'bg-gray-800/30 border-gray-700/50 hover:border-primary/50 hover:bg-gray-800/50'
-        ]"
-        @click="handleThemeChange(themeOption.value)"
-      >
-        <div
-          class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300"
-          :class="[
-            theme === themeOption.value
-              ? 'bg-primary/20 text-primary'
-              : 'bg-gray-700/50 text-gray-400 group-hover:bg-primary/10 group-hover:text-primary'
-          ]"
-        >
-          <Icon :name="themeOption.icon" class="w-5 h-5" />
-        </div>
-
-        <span
-          class="text-xs font-medium transition-colors duration-300"
-          :class="[
-            theme === themeOption.value
-              ? 'text-primary'
-              : 'text-gray-400 group-hover:text-gray-300'
-          ]"
-        >
-          {{ themeOption.label }}
-        </span>
-
-        <div
-          v-if="theme === themeOption.value"
-          class="absolute -top-1 -right-1 w-5 h-5 bg-primary rounded-full flex items-center justify-center shadow-lg"
-        >
-          <Icon name="mdi:check" class="w-3 h-3 text-white" />
-        </div>
+    <p class="section-copy">{{ $t('settings.theme.themeDescription') }}</p>
+    <div class="theme-options">
+      <button v-for="option in themes" :key="option.value" type="button" class="theme-option" :class="{ selected: theme === option.value }" :aria-pressed="theme === option.value" @click="changeTheme(option.value)">
+        <span class="theme-preview" :class="`preview-${option.value}`" aria-hidden="true"><span /><span /><span /></span>
+        <span class="theme-caption"><span>{{ option.label }}</span><Icon v-if="theme === option.value" name="mdi:check" class="selected-icon" /></span>
       </button>
     </div>
-  </div>
+  </section>
 </template>
+
+<style scoped>
+.settings-section { padding: 2rem 0; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+.section-number { color: var(--portfolio-accent); font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h3 { margin-top: .55rem; font-size: 1.35rem; font-weight: 600; letter-spacing: -.025em; }
+.section-icon { width: 1.35rem; height: 1.35rem; color: var(--muted); }
+.section-copy { margin-top: .65rem; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.theme-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.25rem; }
+.theme-option { min-width: 0; text-align: left; }
+.theme-option:focus-visible { outline: 2px solid var(--portfolio-accent); outline-offset: 4px; }
+.theme-preview { display: flex; flex-direction: column; justify-content: center; gap: .38rem; height: 4.5rem; padding: .7rem; border: 1px solid var(--border); transition: border-color .2s; }
+.theme-option:hover .theme-preview, .theme-option.selected .theme-preview { border-color: var(--portfolio-accent); }
+.theme-preview span { display: block; height: .25rem; background: currentColor; opacity: .6; }
+.theme-preview span:first-child { width: 38%; opacity: 1; }
+.theme-preview span:nth-child(2) { width: 78%; }
+.theme-preview span:last-child { width: 55%; opacity: .3; }
+.preview-default { background: #083d56; color: #75dfbc; }
+.preview-dark { background: #10141b; color: #dbe7ee; }
+.preview-light { background: #f5f7fa; color: #08785e; }
+.theme-caption { display: flex; align-items: center; justify-content: space-between; gap: .2rem; margin-top: .65rem; color: var(--muted); font-size: .75rem; font-weight: 600; overflow-wrap: anywhere; }
+.selected .theme-caption { color: var(--text); }
+.selected-icon { flex: none; width: .9rem; height: .9rem; color: var(--portfolio-accent); }
+</style>

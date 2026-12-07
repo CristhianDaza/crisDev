@@ -1,131 +1,121 @@
 <script setup>
 const props = defineProps({
-  isOpen: {
-    type: Boolean,
-    default: false
-  }
+  isOpen: { type: Boolean, default: false },
+  trigger: { type: Object, default: null }
 })
-
 const emit = defineEmits(['close'])
+const panel = ref(null)
+const closeButton = ref(null)
+let previousStyles = null
 
-let scrollPosition = 0
-
-const handleClose = () => {
+function close() {
   emit('close')
 }
 
-const handleEscape = (e) => {
-  if (e.key === 'Escape' && props.isOpen) {
-    handleClose()
+function handleKeydown(event) {
+  if (!props.isOpen) return
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    close()
+    return
+  }
+  if (event.key !== 'Tab' || !panel.value) return
+  const items = [...panel.value.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')]
+  if (!items.length) return
+  const first = items[0]
+  const last = items[items.length - 1]
+  if (event.shiftKey && (document.activeElement === first || !panel.value.contains(document.activeElement))) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && (document.activeElement === last || !panel.value.contains(document.activeElement))) {
+    event.preventDefault()
+    first.focus()
   }
 }
 
-const handleBackdropClick = (e) => {
-  if (e.target === e.currentTarget) {
-    handleClose()
-  }
+function unlockScroll() {
+  if (!previousStyles) return
+  document.documentElement.style.overflow = previousStyles.htmlOverflow
+  document.body.style.overflow = previousStyles.bodyOverflow
+  document.body.style.paddingRight = previousStyles.bodyPaddingRight
+  previousStyles = null
 }
 
-onMounted(() => {
-  window.addEventListener('keydown', handleEscape)
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', handleEscape)
-})
-
-watch(() => props.isOpen, (newVal) => {
-  if (typeof document !== 'undefined') {
-    if (newVal) {
-      scrollPosition = window.scrollY
-      document.documentElement.style.overflow = 'hidden'
-      document.body.style.overflow = 'hidden'
-      document.body.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`
-    } else {
-      document.documentElement.style.overflow = ''
-      document.body.style.overflow = ''
-      document.body.style.paddingRight = ''
-      requestAnimationFrame(() => {
-        window.scrollTo(0, scrollPosition)
-      })
+watch(() => props.isOpen, async (open) => {
+  if (!import.meta.client) return
+  if (open) {
+    previousStyles = {
+      htmlOverflow: document.documentElement.style.overflow,
+      bodyOverflow: document.body.style.overflow,
+      bodyPaddingRight: document.body.style.paddingRight
     }
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`
+    await nextTick()
+    if (props.isOpen) closeButton.value?.focus()
+  } else {
+    unlockScroll()
+    props.trigger?.focus()
   }
+})
+
+onMounted(() => window.addEventListener('keydown', handleKeydown))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown)
+  unlockScroll()
 })
 </script>
 
 <template>
   <Teleport to="body">
-    <Transition name="backdrop">
-      <div
-        v-if="isOpen"
-        class="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm"
-        @click="handleBackdropClick"
-      >
-        <Transition name="sidebar">
-          <div
-            v-if="isOpen"
-            class="fixed left-0 top-0 h-full w-full max-w-md bg-gradient-to-br from-gray-900/95 to-gray-950/95 backdrop-blur-xl border-r border-primary/20 shadow-2xl flex flex-col"
-            @click.stop
-          >
-            <div class="flex items-center justify-between px-6 py-5 border-b border-primary/10">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center border border-primary/30">
-                  <Icon name="mdi:cog" class="w-5 h-5 text-primary" />
-                </div>
-                <h2 class="text-xl font-semibold text-white">
-                  {{ $t('settings.title') }}
-                </h2>
-              </div>
-              <CdTooltip :content="$t('global.close')" position="right" variant="primary">
-                <button
-                  type="button"
-                  class="w-8 h-8 rounded-lg hover:bg-primary/10 flex items-center justify-center transition-colors group"
-                  :aria-label="$t('global.close')"
-                  @click="handleClose"
-                >
-                  <Icon name="mdi:close" class="w-5 h-5 text-gray-400 group-hover:text-primary transition-colors" />
-                </button>
-              </CdTooltip>
+    <Transition name="settings">
+      <div v-if="isOpen" class="settings-overlay" @click.self="close">
+        <aside
+          id="settings-panel"
+          ref="panel"
+          class="settings-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="settings-title"
+        >
+          <header class="panel-header">
+            <div>
+              <p class="panel-label"><span /> CrisDev / {{ $t('settings.title') }}</p>
+              <h2 id="settings-title">{{ $t('settings.title') }}<span class="title-dot">.</span></h2>
             </div>
-
-            <div class="flex-1 px-6 py-6 space-y-8">
-              <div class="flex flex-col gap-6 overflow-y-auto max-h-[calc(100vh-200px)] pr-1">
-                <CdSeLanguage />
-                <hr class="border-t border-gray-800/50">
-                <CdSeTheme />
-              </div>
-            </div>
-
-            <div class="px-6 py-4 border-t border-primary/10">
-              <p class="text-xs text-gray-500 text-center">
-                {{ $t('settings.footer') }}
-              </p>
-            </div>
+            <button ref="closeButton" type="button" class="close-button" :aria-label="$t('global.close')" @click="close">
+              <Icon name="mdi:close" class="h-5 w-5" />
+            </button>
+          </header>
+          <div class="panel-content">
+            <CdSeLanguage />
+            <CdSeTheme />
           </div>
-        </Transition>
+          <footer class="panel-footer">{{ $t('settings.footer') }}</footer>
+        </aside>
       </div>
     </Transition>
   </Teleport>
 </template>
 
 <style scoped>
-.backdrop-enter-active,
-.backdrop-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.backdrop-enter-from,
-.backdrop-leave-to {
-  opacity: 0;
-}
-
-.sidebar-enter-active,
-.sidebar-leave-active {
-  transition: transform 0.3s ease-out;
-}
-
-.sidebar-enter-from,
-.sidebar-leave-to {
-  transform: translateX(-100%);
-}
+.settings-overlay { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / 0.55); }
+.settings-panel { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; width: min(100%, 28rem); height: 100%; height: 100dvh; overflow: hidden; border-right: 1px solid var(--border); background: var(--bg); color: var(--text); box-shadow: 12px 0 40px rgb(0 0 0 / 0.18); }
+.panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 2rem 1.75rem 1.75rem; border-bottom: 1px solid var(--border); }
+.panel-label { display: flex; align-items: center; gap: .65rem; color: var(--portfolio-accent); font-size: .65rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.panel-label span { width: 1.5rem; height: 1px; background: currentColor; }
+.panel-header h2 { margin-top: .9rem; font-size: clamp(1.9rem, 7vw, 2.6rem); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
+.title-dot { color: var(--portfolio-accent); }
+.close-button { display: grid; flex: none; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid var(--border); color: var(--muted); transition: color .2s, border-color .2s; }
+.close-button:hover { color: var(--text); border-color: var(--portfolio-accent); }
+.close-button:focus-visible { outline: 2px solid var(--portfolio-accent); outline-offset: 3px; }
+.panel-content { flex: 1; min-height: 0; overflow-y: auto; padding: 0 1.75rem; }
+.panel-footer { padding: 1.25rem 1.75rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .75rem; line-height: 1.5; }
+.settings-enter-active, .settings-leave-active { transition: opacity .25s ease; }
+.settings-enter-active .settings-panel, .settings-leave-active .settings-panel { transition: transform .25s ease; }
+.settings-enter-from, .settings-leave-to { opacity: 0; }
+.settings-enter-from .settings-panel, .settings-leave-to .settings-panel { transform: translateX(-100%); }
+@media (prefers-reduced-motion: reduce) { .settings-enter-active, .settings-leave-active, .settings-enter-active .settings-panel, .settings-leave-active .settings-panel { transition: none; } }
 </style>
