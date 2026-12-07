@@ -221,7 +221,9 @@
     "exploreNext": "Explore project",
     "projectYear": "Year",
     "projectType": "Project",
-    "projectNotFound": "Project not found"
+    "projectNotFound": "Project not found",
+    "mobileView": "Mobile view",
+    "mobileImageAlt": "Mobile view of {name}"
   },
   "experience": {
     "title": "Work Experience",

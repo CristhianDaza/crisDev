@@ -118,6 +118,20 @@ useHead(() => {
         </div>
       </section>
 
+      <section v-if="project.imageDetail" class="detail-section mobile-showcase">
+        <p class="eyebrow"><span class="eyebrow-line" /> {{ $t('projects.mobileView') }}</p>
+        <div>
+          <h2>{{ $t('projects.mobileView') }}</h2>
+          <figure class="mobile-preview">
+            <img
+              :alt="$t('projects.mobileImageAlt', { name: $t(project.title) })"
+              :src="project.imageDetail"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
       <section v-if="project.highlights?.length" class="detail-section">
         <p class="eyebrow"><span class="eyebrow-line" /> 02 / {{ $t('projects.highlights') }}</p>
         <div>
@@ -234,6 +248,20 @@ h1 span {
   font-size: 1.05rem;
   line-height: 1.9;
   white-space: pre-line;
+}
+.mobile-preview {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.mobile-preview img {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+  border: 1px solid var(--border);
 }
 .highlights-list {
   margin-top: 1.5rem;

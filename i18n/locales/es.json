@@ -221,7 +221,9 @@
     "exploreNext": "Descubrir proyecto",
     "projectYear": "Año",
     "projectType": "Proyecto",
-    "projectNotFound": "Proyecto no encontrado"
+    "projectNotFound": "Proyecto no encontrado",
+    "mobileView": "Vista móvil",
+    "mobileImageAlt": "Vista móvil de {name}"
   },
   "experience": {
     "title": "Experiencia Laboral",
