@@ -10,13 +10,15 @@
     "UI": "UI/UX amigable",
     "codeQuality": "Código limpio",
     "contactButton": "Hablemos",
-    "description": "Desarrollador Frontend con más de {years} años de experiencia creando experiencias web rápidas, accesibles y centradas en el usuario.",
+    "description": "Desarrollo interfaces web con atención al detalle. Llevo más de {years} años creando productos digitales y compartiendo lo que aprendo con la comunidad de Vue.",
     "greeting": "Hola, soy",
     "name": "Cristhian Daza",
     "performance": "Alto rendimiento",
     "projectsButton": "Ver proyectos",
     "role": "Desarrollador Frontend",
-    "scrollDown": "Desplázate"
+    "scrollDown": "Desplázate",
+    "editorialLabel": "Desarrollo frontend · Colombia",
+    "findMe": "Encuéntrame en"
   },
   "social": {
     "github": "GitHub",
@@ -30,7 +32,8 @@
     "upToTop": "Volver arriba"
   },
   "footer": {
-    "allRightsReserved": "Todos los derechos reservados."
+    "allRightsReserved": "Todos los derechos reservados.",
+    "createdBy": "Diseñado y desarrollado por"
   },
   "settings": {
     "footer": "Los cambios se guardan automáticamente",
@@ -204,7 +207,11 @@
         "highlight5": "Consola de administración para gestionar productos, ventas, compras, proveedores e inventario, incluidos los decants.",
         "highlight6": "Cupones, estadísticas de ventas y visitas, y herramientas de medición con Google Analytics y Google Ads."
       }
-    }
+    },
+    "openDetails": "Ver detalles de {name}",
+    "detailsLink": "Conocer el proyecto",
+    "showOther": "Ver más proyectos",
+    "hideOther": "Ocultar proyectos"
   },
   "experience": {
     "title": "Experiencia Laboral",

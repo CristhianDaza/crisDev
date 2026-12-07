@@ -34,11 +34,11 @@ const props = defineProps({
 })
 
 const buttonClasses = computed(() => {
-  const baseClasses = 'inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-base font-semibold transition-all duration-300 hover:scale-105 active:scale-95'
+  const baseClasses = 'inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold transition-opacity duration-200 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
 
   const variantClasses = {
-    primary: 'group relative shadow-lg hover:shadow-xl bg-primary text-text',
-    secondary: 'border-2 border-border bg-surface text-text hover:border-primary'
+    primary: 'bg-text text-bg',
+    secondary: 'border border-border bg-transparent text-text'
   }
 
   return `${baseClasses} ${variantClasses[props.variant]}`
@@ -72,11 +72,7 @@ const componentTag = computed(() => props.href ? 'a' : 'button')
       class="ml-2 w-4 h-4"
     />
 
-    <span
-      v-if="variant === 'primary'"
-      class="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity blur-lg"
-      style="background: var(--primary);"
-    />
+
   </component>
 </template>
 

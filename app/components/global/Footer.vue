@@ -30,7 +30,7 @@ const sortedSocialMedia = computed(() =>
       </div>
 
       <div class="text-sm text-muted flex items-center gap-1">
-        <span>Designed & Developed by</span>
+        <span>{{ $t('footer.createdBy') }}</span>
         <a href="https://cris-dev.com" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary/80 transition-colors font-medium">
           cris-dev.com
         </a>

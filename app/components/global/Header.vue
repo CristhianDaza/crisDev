@@ -235,7 +235,7 @@ onMounted(() => {
   >
     <header
       :class="[
-        'm-auto flex w-full max-w-screen-xl items-center justify-between rounded-full border px-4 backdrop-blur-xl transition-all duration-300',
+        'm-auto flex w-full max-w-screen-xl items-center justify-between rounded-lg border px-4 backdrop-blur-xl transition-all duration-300',
         isScrolled
           ? 'border-card bg-card py-2 shadow-card'
           : 'border-card bg-card py-2.5 shadow-sm'
@@ -288,7 +288,7 @@ onMounted(() => {
               :aria-current="hydrated && isActive(id) ? 'page' : undefined"
               @click.prevent="scrollToSection(id)"
             >
-              <span class="text-primary font-bold">&lt;</span> {{ $t(name) }} <span class="text-primary font-bold"> /&gt; </span>
+              {{ $t(name) }}
             </NuxtLink>
           </li>
         </ul>
@@ -328,7 +328,7 @@ onMounted(() => {
                 :aria-current="hydrated && isActive(id) ? 'page' : undefined"
                 @click.prevent="scrollToSection(id); closeMenu()"
               >
-                <span class="text-primary font-bold">&lt;</span> {{ $t(name) }} <span class="text-primary font-bold">/&gt;</span>
+                {{ $t(name) }}
               </a>
             </li>
           </ul>

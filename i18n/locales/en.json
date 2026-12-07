@@ -10,13 +10,15 @@
     "UI": "UI/UX Friendly",
     "codeQuality": "Clean Code",
     "contactButton": "Let's Talk",
-    "description": "Frontend developer with over {years} years of experience building modern, accessible, and scalable interfaces using Vue, LitElement, and Tailwind. Passionate about clean code, modular architecture, and user-centered experiences.",
+    "description": "I build web interfaces with attention to detail. For over {years} years, I have been creating digital products and sharing what I learn with the Vue community.",
     "greeting": "Hi, I'm",
     "name": "Cristhian Daza",
     "performance": "High Performance",
     "projectsButton": "See Projects",
     "role": "Frontend Developer",
-    "scrollDown": "Scroll down"
+    "scrollDown": "Scroll down",
+    "editorialLabel": "Frontend development · Colombia",
+    "findMe": "Find me on"
   },
   "social": {
     "github": "GitHub",
@@ -30,7 +32,8 @@
     "upToTop": "Back to top"
   },
   "footer": {
-    "allRightsReserved": "All rights reserved."
+    "allRightsReserved": "All rights reserved.",
+    "createdBy": "Designed and developed by"
   },
   "settings": {
     "footer": "Changes are saved automatically",
@@ -204,7 +207,11 @@
         "highlight5": "Admin dashboard for managing products, sales, purchases, suppliers, and inventory, including decants.",
         "highlight6": "Coupons, sales and traffic analytics, and measurement tools with Google Analytics and Google Ads."
       }
-    }
+    },
+    "openDetails": "View details for {name}",
+    "detailsLink": "Explore project",
+    "showOther": "See more projects",
+    "hideOther": "Hide projects"
   },
   "experience": {
     "title": "Work Experience",

@@ -359,3 +359,54 @@ p, span, div, li, td, th, label, input, textarea, select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Portfolio layout */
+:root { --portfolio-accent: #75dfbc; }
+.light { --portfolio-accent: #08785e; }
+.hero-layout { min-height: min(860px, 100svh); }
+.eyebrow { display: flex; align-items: center; color: var(--portfolio-accent); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow-line { width: 2rem; height: 1px; margin-right: .75rem; background: currentColor; }
+.hero-title { font-size: clamp(3.4rem, 7vw, 6.5rem); line-height: 1.02; letter-spacing: -.06em; }
+.hero-title span, .hero-title strong { display: block; }
+.hero-title span { color: var(--muted); font-weight: 400; }
+.hero-title strong { font-weight: 700; }
+.hero-title strong span { display: inline; color: var(--portfolio-accent); }
+.editorial-button { display: inline-flex; align-items: center; gap: 1.4rem; min-height: 3.3rem; padding: .8rem 1.2rem; background: var(--text); color: var(--bg); font-weight: 700; transition: opacity .2s; }
+.editorial-button:hover { opacity: .8; }
+.editorial-link { display: inline-flex; align-items: center; gap: .5rem; color: var(--text); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .35rem; transition: color .2s; }
+.editorial-link:hover { color: var(--portfolio-accent); }
+.muted-link { color: var(--muted); }
+.hero-portrait { position: relative; }
+.portrait-image { overflow: hidden; background: var(--surface); border-radius: 2px 80px 2px 2px; }
+.portrait-image img { width: 100%; aspect-ratio: 4 / 4.7; object-fit: cover; }
+.section-intro { display: grid; gap: 1.5rem; margin-bottom: 3.5rem; }
+.section-title { max-width: 20ch; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; }
+.section-description { max-width: 40rem; margin-top: 1.2rem; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+.featured-list { border-top: 1px solid var(--border); }
+.featured-project { display: grid; gap: 2rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+.project-image { position: relative; display: block; overflow: hidden; width: 100%; background: var(--surface); text-align: left; }
+.project-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform .5s ease; }
+.project-image:hover img { transform: scale(1.025); }
+.project-image-arrow { position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; background: var(--bg); color: var(--text); font-size: 1.35rem; }
+.project-copy { align-self: center; }
+.project-copy h3 { margin-top: 1rem; color: var(--text); font-size: clamp(1.8rem, 3vw, 2.7rem); font-weight: 600; letter-spacing: -.035em; }
+.project-description { margin-top: 1rem; color: var(--muted); line-height: 1.8; }
+.project-tech { margin: 1.5rem 0; color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .05em; line-height: 1.8; }
+.experience-list { border-top: 1px solid var(--border); }
+.experience-row { display: grid; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--border); }
+.experience-date { color: var(--muted); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.experience-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; }
+.experience-row .text-accent { color: var(--portfolio-accent); }
+.skills-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); border-top: 1px solid var(--border); }
+.skill-group { padding: 1.75rem 0; border-bottom: 1px solid var(--border); }
+.skill-group h3 { font-size: 1.2rem; font-weight: 600; }
+.skill-group ul { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; color: var(--muted); line-height: 1.7; }
+.skill-group li { font-size: .95rem; }
+@media (min-width: 768px) {
+  .section-intro { grid-template-columns: 1fr 2fr; gap: 2rem; }
+  .featured-project { grid-template-columns: 1.25fr 1fr; align-items: center; gap: 3rem; padding: 3rem 0; }
+  .featured-project:nth-child(even) .project-image { order: 2; }
+  .experience-row { grid-template-columns: 1fr 2fr; gap: 2rem; padding: 2.5rem 0; }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+}
+@media (min-width: 1024px) { .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

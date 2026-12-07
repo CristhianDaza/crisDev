@@ -21,18 +21,19 @@ onUnmounted(() => clearTimeout(copyTimer))
 </script>
 
 <template>
-  <div class="mx-auto max-w-5xl">
-    <div class="mb-12 text-center">
-      <h2 class="mb-4 text-4xl font-bold text-text md:text-5xl">
+  <div class="">
+    <div class="section-intro">
+      <p class="eyebrow"><span class="eyebrow-line" /> 04 / {{ $t('menu.contact') }}</p>
+      <div><h2 class="section-title">
         {{ $t('contact.title') }}
       </h2>
-      <p class="mx-auto max-w-2xl text-lg text-muted">
+      <p class="section-description">
         {{ $t('contact.description') }}
-      </p>
+      </p></div>
     </div>
 
     <div class="grid gap-6" :class="email ? 'md:grid-cols-2' : 'max-w-lg mx-auto'">
-      <div v-if="email" class="rounded-2xl border border-border bg-surface p-8 shadow-card">
+      <div v-if="email" class="border-t border-border py-8">
         <Icon name="mdi:email-outline" class="mb-4 h-8 w-8 text-primary" />
         <h3 class="mb-2 text-xl font-semibold text-text">{{ $t('contact.emailTitle') }}</h3>
         <p class="mb-5 text-muted">{{ $t('contact.emailDescription') }}</p>
@@ -44,7 +45,7 @@ onUnmounted(() => clearTimeout(copyTimer))
         <p v-if="copyState" class="mt-3 text-sm text-muted" role="status">{{ $t(`contact.${copyState}`) }}</p>
       </div>
 
-      <div v-if="linkedInUrl" class="rounded-2xl border border-border bg-surface p-8 shadow-card">
+      <div v-if="linkedInUrl" class="border-t border-border py-8">
         <Icon name="mdi:linkedin" class="mb-4 h-8 w-8 text-primary" />
         <h3 class="mb-2 text-xl font-semibold text-text">LinkedIn</h3>
         <p class="mb-6 text-muted">{{ $t('contact.linkedinDescription') }}</p>
