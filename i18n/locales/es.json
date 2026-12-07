@@ -114,16 +114,16 @@
         "highlight5": "Modo offline con cola de sincronización, centro de conflictos y soporte PWA."
       }
     },
-    "streakCalendar": {
-      "title": "Calendario de Rachas",
-      "shortDescription": "PWA para registrar hábitos diarios, sostener rachas y visualizar tu progreso con un calendario mensual.",
-      "fullDescription": "Calendario de Rachas es una aplicación web progresiva para dar seguimiento a hábitos diarios, crear varias rachas y mantener tu constancia con una vista mensual clara. Permite marcar y desmarcar días, editar registros pasados con notas, recuperar días omitidos, consultar estadísticas de racha actual y mejor marca, y desbloquear logros por hitos de progreso. Además, incluye exportación e importación de respaldos JSON, temas visuales seleccionables y funcionamiento offline mediante service worker.",
+    "dayflow": {
+      "title": "DayFlow",
+      "shortDescription": "Una aplicación para organizar tareas, hábitos, rutinas y recordatorios en un solo lugar.",
+      "fullDescription": "DayFlow es una aplicación web de productividad personal que permite planificar actividades, hacer seguimiento a hábitos y registrar el día a día. Incluye actividades recurrentes con progreso independiente por fecha, historial y rachas de hábitos, recordatorios con notificaciones del navegador y almacenamiento local con respaldo de datos.",
       "highlights": {
-        "highlight1": "Registro diario de hábitos con marcación rápida del día actual.",
-        "highlight2": "Soporte para múltiples rachas con cambio entre rachas activas.",
-        "highlight3": "Calendario mensual para editar días pasados y añadir notas.",
-        "highlight4": "Sistema de logros, progreso acumulado y recuperación de días omitidos.",
-        "highlight5": "Exportación e importación de respaldos JSON y funcionamiento offline como PWA."
+        "highlight1": "Gestión de tareas, hábitos, rutinas y recordatorios.",
+        "highlight2": "Actividades recurrentes con seguimiento independiente por fecha.",
+        "highlight3": "Historial de hábitos y rachas de cumplimiento.",
+        "highlight4": "Registro diario con borradores y respaldo de información.",
+        "highlight5": "Diseño adaptable y notificaciones del navegador."
       }
     },
     "redGlobal": {
